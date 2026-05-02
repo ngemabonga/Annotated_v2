@@ -1,7 +1,9 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { LogIn, Plus, Radio } from 'lucide-react';
+import { Chrome, LogIn, Plus, Radio } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import logoUrl from '../../asset/logo.png';
+
+const extensionUrl = 'https://github.com/ngemabonga/Annotated_v2/tree/main/extension';
 
 function navClass({ isActive }) {
   return `rounded-full px-4 py-2 text-sm transition ${isActive ? 'bg-white text-black' : 'text-white/70 hover:bg-white/10 hover:text-white'}`;
@@ -23,12 +25,13 @@ export default function Layout() {
           </Link>
 
           <nav className="hidden items-center gap-2 md:flex">
-            <NavLink to="/feed" className={navClass}>Feed</NavLink>
+            <NavLink to="/" className={navClass}>Feed</NavLink>
             <NavLink to="/create" className={navClass}>Create</NavLink>
-            <a href="/#extension" className="rounded-full px-4 py-2 text-sm text-white/70 transition hover:bg-white/10 hover:text-white">Extension</a>
+            <a href={extensionUrl} target="_blank" rel="noreferrer" className="rounded-full px-4 py-2 text-sm text-white/70 transition hover:bg-white/10 hover:text-white">Extension</a>
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            <a href={extensionUrl} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-white/80 hover:bg-white/10 sm:flex"><Chrome size={16} /> Get extension</a>
             {user ? (
               <button onClick={logout} className="rounded-full border border-white/15 px-4 py-2 text-sm text-white/80 hover:bg-white/10">Sign out</button>
             ) : (
@@ -47,7 +50,7 @@ export default function Layout() {
         <div className="mx-auto grid max-w-7xl gap-6 text-sm text-white/55 md:grid-cols-3">
           <div className="flex items-center gap-2 font-mono text-white"><img src={logoUrl} alt="Annotated AI" className="h-5 w-auto" /> Annotated AI</div>
           <div>Every annotation preserves a source link and claim path.</div>
-          <div className="flex items-center gap-2 md:justify-end"><Radio size={16} /> Built for Chrome sidebar clipping.</div>
+          <a href={extensionUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-white md:justify-end"><Radio size={16} /> Get the Chrome sidebar extension.</a>
         </div>
       </footer>
     </div>

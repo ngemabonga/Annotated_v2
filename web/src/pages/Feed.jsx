@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Flame, RefreshCw, Trash2 } from 'lucide-react';
+import { Chrome, Flame, Plus, RefreshCw } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import AnnotationCard from '../components/AnnotationCard.jsx';
 import LoadingState from '../components/LoadingState.jsx';
 import { api } from '../lib/api.js';
+
+const extensionUrl = 'https://github.com/ngemabonga/Annotated_v2/tree/main/extension';
 
 export default function Feed() {
   const [annotations, setAnnotations] = useState([]);
@@ -59,30 +62,22 @@ export default function Feed() {
     return result;
   }
 
-  async function clearFeed() {
-    if (!window.confirm('Remove all current feed posts? Supabase video files will stay stored.')) return;
-    const result = await api.clearAnnotations().catch((err) => {
-      console.error('Clear feed failed:', err);
-      alert(err.message || 'Failed to clear feed. Please sign in and try again.');
-      return null;
-    });
-    if (!result) return;
-    setAnnotations([]);
-  }
-
   if (loading) return <LoadingState label="Loading the annotation feed..." />;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-5">
-      <div className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-5">
+      <div className="mb-7 rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-[0_25px_80px_rgba(0,0,0,0.22)] sm:p-7">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-300/25 bg-orange-500/10 px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] text-orange-100"><Flame size={14} /> Public feed</div>
-          <h1 className="max-w-3xl text-3xl font-black tracking-[-0.04em] text-white sm:text-4xl">Sourced takes from around the web.</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/55 sm:text-base">Every post links back to the original source and carries visible discussion, reactions, and claim controls.</p>
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-300/25 bg-orange-500/10 px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] text-orange-100"><Flame size={14} /> Annotated feed</div>
+          <h1 className="max-w-3xl text-3xl font-black tracking-[-0.04em] text-white sm:text-5xl">Clip the web. Add your take. Keep the source.</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/60 sm:text-base">Browse public annotations, create your own sourced posts, or install the Chrome sidebar extension.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button onClick={clearFeed} className="inline-flex items-center gap-2 rounded-2xl border border-red-300/20 px-4 py-3 text-sm font-bold text-red-100 hover:bg-red-400/10"><Trash2 size={16} /> Clear feed</button>
+          <a href={extensionUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl border border-white/15 px-4 py-3 text-sm font-bold text-white hover:bg-white/10"><Chrome size={16} /> Get extension</a>
+          <Link to="/create" className="inline-flex items-center gap-2 rounded-2xl bg-ember px-4 py-3 text-sm font-bold text-white shadow-glow"><Plus size={16} /> Create</Link>
           <button onClick={load} className="inline-flex items-center gap-2 rounded-2xl border border-white/15 px-4 py-3 text-sm font-bold text-white hover:bg-white/10"><RefreshCw size={16} /> Refresh</button>
+        </div>
         </div>
       </div>
 
