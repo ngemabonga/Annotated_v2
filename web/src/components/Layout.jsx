@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { LogIn, Plus, Radio } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
+import logoUrl from '../../asset/logo.png';
 
 function navClass({ isActive }) {
   return `rounded-full px-4 py-2 text-sm transition ${isActive ? 'bg-white text-black' : 'text-white/70 hover:bg-white/10 hover:text-white'}`;
@@ -14,7 +15,7 @@ export default function Layout() {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-black/55 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
           <Link to="/" className="flex min-w-0 items-center gap-3">
-            <img src="/asset/logo.png" alt="Annotated AI" className="h-9 w-auto shrink-0 sm:h-10" />
+            <img src={logoUrl} alt="Annotated AI" className="h-9 w-auto shrink-0 sm:h-10" />
             <div className="min-w-0">
               <div className="truncate font-mono text-base font-black tracking-tight sm:text-lg">Annotated AI</div>
               <div className="hidden text-xs text-white/45 sm:block">source-linked social annotations</div>
@@ -44,7 +45,7 @@ export default function Layout() {
 
       <footer className="border-t border-white/10 px-5 py-10">
         <div className="mx-auto grid max-w-7xl gap-6 text-sm text-white/55 md:grid-cols-3">
-          <div className="flex items-center gap-2 font-mono text-white"><img src="/asset/logo.png" alt="Annotated AI" className="h-5 w-auto" /> Annotated AI</div>
+          <div className="flex items-center gap-2 font-mono text-white"><img src={logoUrl} alt="Annotated AI" className="h-5 w-auto" /> Annotated AI</div>
           <div>Every annotation preserves a source link and claim path.</div>
           <div className="flex items-center gap-2 md:justify-end"><Radio size={16} /> Built for Chrome sidebar clipping.</div>
         </div>

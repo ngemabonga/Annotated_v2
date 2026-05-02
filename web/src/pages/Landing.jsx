@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Bot, Chrome, ExternalLink, FileWarning, MessageSquare, Play, Quote, ShieldCheck, Wand2 } from 'lucide-react';
+import logoUrl from '../../asset/logo.png';
 
 const features = [
   { icon: Chrome, title: 'Real Chrome sidebar', body: 'Clip without leaving the page. The extension reads the current tab, highlighted text, source metadata, and YouTube context.' },
@@ -14,7 +15,7 @@ export default function Landing() {
     <div className="overflow-x-hidden">
       <section className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-16 sm:px-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:py-24">
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-          <img src="/asset/logo.png" alt="Annotated AI" className="mb-6 h-16 w-auto sm:h-20" />
+          <img src={logoUrl} alt="Annotated AI" className="mb-6 h-16 w-auto sm:h-20" />
           <h1 className="max-w-4xl break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white md:text-6xl">
             Clip the web. Add your take. Keep the source.
           </h1>
